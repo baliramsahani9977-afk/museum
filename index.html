@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111719" />
+    <title>Museum — The Grand Hall</title>
+  </head>
+  <body>
+    <div id="app">
+      <section class="orientation-guide" id="orientationGuide" aria-live="polite"><div class="orientation-phone">▯<span>↻</span></div><h2>Turn your phone sideways</h2><p>This museum is designed for landscape. Rotate your phone or tablet to begin exploring.</p></section>
+      <div class="vignette"></div>
+      <div class="topline"><span class="mark">M</span><span>MUSEUM <i>OF HUMAN HISTORY</i></span><span class="location">THE GRAND HALL</span></div>
+      <div class="crosshair"><span></span><span></span></div>
+      <div class="reticle-label">EXPLORE</div>
+      <div class="portrait-reveal-prompt" id="portraitRevealPrompt" hidden><span>THE PORTRAIT IS WAITING</span><button id="portraitRevealButton" type="button">LIFT THE RED CURTAIN</button><small>PRESS E OR TAP TO REVEAL</small></div>
+      <div class="touch-controls" id="touchControls" aria-label="Touch exploration controls"><div class="touch-move-pad" id="touchMovePad"><span></span><small>MOVE</small></div><div class="touch-look-hint">DRAG TO LOOK</div><button class="touch-interact" id="touchInteract" type="button">INTERACT</button></div>
+      <div class="tour-note" id="tourNote" hidden></div>
+      <div class="orb-prompt" id="orbPrompt" hidden>CLICK THE ORB OR PRESS <b>E</b><span>LET’S DO ONE MORE TREND</span></div>
+      <div class="orb-prompt wish-orb-prompt" id="wishOrbPrompt" hidden>CLICK THE ORB OR PRESS <b>E</b><span>11:11 — MAKE YOUR WISH</span></div>
+      <div class="orb-prompt autumn-orb-prompt" id="autumnOrbPrompt" hidden>CLICK THE ORB OR PRESS <b>E</b><span>A MOMENT TOGETHER</span></div>
+      <div class="orb-prompt celestia-orb-prompt" id="celestiaOrbPrompt" hidden>CLICK THE ORB OR PRESS <b>E</b><span>CELESTIA · THE HEAVENLY BIRTHDAY PARADISE</span></div>
+      <div class="orb-prompt obsession-orb-prompt" id="obsessionOrbPrompt" hidden>CLICK THE ORB OR PRESS <b>E</b><span>THINGS I AM OBSESSED WITH</span></div>
+      <div class="winter-hud" id="winterHud" hidden><span>ENCHANTED WINTER BALLROOM</span><button id="returnMuseum">↩ &nbsp; RETURN TO MUSEUM</button></div>
+      <section class="wish-welcome" id="wishWelcome" hidden aria-live="polite" aria-label="A personal welcome to the wishing universe">
+        <div class="wish-welcome-card">
+          <div class="wish-welcome-eyebrow">A LITTLE NOTE FOR YOU <span>✦</span> 11:11</div>
+          <div class="wish-scroll-window"><p id="wishScrollCopy">Hi, my sweetie. As I’ve gotten to know you, I’ve realized how eagerly you wait for 11:11 throughout the day. So I created this place especially for you: a peaceful night sky filled with shimmering stars and falling shooting stars, with 11:11 at its heart. Whenever you like, come here and make any wish you want. I hope you love this place. You can call it whatever you like—it’s yours.</p></div>
+          <button id="wishWelcomeContinue" type="button">MAKE A WISH <span>↗</span></button>
+          <small>Take a moment to read, or continue whenever you’re ready.</small>
+        </div>
+      </section>
+      <section class="wish-form-overlay" id="wishFormOverlay" hidden aria-live="polite" aria-label="Write your wish">
+        <div class="wish-welcome-card">
+          <div class="wish-welcome-eyebrow">11:11 <span>✦</span> A WISH JUST FOR YOU</div>
+          <h2>What would you like to wish for?</h2>
+          <p>POKIEE POTATAO bends down to listen. Type your wish, then send it to the stars.</p>
+          <form id="wishForm">
+            <input id="wishInput" type="text" maxlength="140" required autocomplete="off" placeholder="Write your wish here…" aria-label="Your wish" />
+            <button type="submit">SEND MY WISH <span>✧</span></button>
+          </form>
+        </div>
+      </section>
+      <section class="wish-result-overlay" id="wishResultOverlay" hidden aria-live="polite" aria-label="Your wish among the stars">
+        <div class="wish-welcome-card">
+          <div class="wish-welcome-eyebrow">THE UNIVERSE HAS HEARD YOU <span>✦</span> 11:11</div>
+          <p class="wish-echo" id="wishEcho"></p>
+          <h2>May all your wishes come true, sweetie. <span>❤️</span></h2>
+          <button id="wishResultContinue" type="button">CONTINUE EXPLORING <span>↗</span></button>
+        </div>
+      </section>
+      <div class="celestia-wish-cta" id="celestiaWishPrompt" hidden>
+        <button class="celestia-wish-button" id="celestiaWishButton" type="button">MAKE A WISH · BLOW OUT THE CANDLES</button>
+      </div>
+      <div class="celestia-notice" id="celestiaNotice" hidden aria-live="polite"></div>
+      <div class="celestia-interaction-prompt" id="celestiaInteractionPrompt" hidden></div>
+      <section class="celestia-welcome" id="celestiaWelcome" hidden aria-label="A birthday message for you">
+        <div class="celestia-welcome-card">
+          <div class="celestia-welcome-eyebrow">A NEW YEAR · A DAY TO CELEBRATE YOU ✨</div>
+          <div class="celestia-welcome-scroll"><p id="celestiaWelcomeCopy">So, it’s finally 1/1/2027—a new year. But to me, it’s also the day someone very special was born into this world. I want to celebrate you even more than the new year. This place may not seem like much, but it becomes special when you enter, because sometimes the moment, the place, or the situation doesn’t matter. What matters is the time we spend together. I don’t even know exactly what I’m writing; I’m just putting down everything that comes to mind. But one thing is certain: you matter to me. Maybe after visiting every place, you’ll realize how special you are to me. I believe in showing things through actions more than words. By the way, I’ve been creating all of this for the past two months. Visit every place, explore, and have fun—today is all yours! After everything I’ve written, I just want to say: thank you for being born, and thank you for being in my life. Thank you for everything. With love, your POKIEE POTATAO ❤️🎂✨</p></div>
+          <button id="celestiaWelcomeContinue" type="button">EXPLORE PARADISE <span>↗</span></button>
+        </div>
+      </section>
+      <section class="celestia-welcome obsession-welcome" id="obsessionWelcome" hidden aria-live="polite" aria-label="A personal birthday message">
+        <div class="celestia-welcome-card obsession-welcome-card">
+          <div class="celestia-welcome-eyebrow">A LITTLE PLACE MADE FROM THE HEART <span>♡</span></div>
+          <div class="celestia-welcome-scroll obsession-welcome-scroll"><p id="obsessionWelcomeCopy">Hello my dear, umm my dearest, sbse sbse sbse dearest.....😌💗<br/><br/>You are never the part of my plan in life, but suddenly you came and became so much close that now thinking of getting away from you feels like losing the whole world. I don't know what I am to you, but for sure, for me, you are my everything. 💫😌❤️<br/><br/>Ik Ik, today is your birthday and here everything must belong to you, but this one little place I created for myself, just to see you, to admire you and to keep some of my favourite moments of you close to my heart. Actually, this place I am creating in December, so I used some selected photos and the best part is, I also added some of your chatpata chatpata photos here....😚🥹<br/><br/>Maybe words kabhi utna express nahi kar paayenge jitna mera dil feel karta hai, but still, I tried to put a little piece of my heart here. 🥺💗<br/><br/>And haan, birthday toh aaj hai, but celebrating your existence is something I would never want to limit to just one day. You deserve all the happiness, all the love and all the beautiful little moments life has to offer.<br/><br/><strong>Happy Birthday, my dearest!</strong> 😚❤️<br/><br/>Bas aise hi rehiyega, aur meri life mein apni iss special si jagah ko kabhi mat badaliyega. 🫶🏻✨<br/><br/><strong>Ab aap thoda mere dil ke andar dekhiye, kya haiii... 😌💫❤️</strong></p></div>
+          <button id="obsessionWelcomeContinue" type="button">CONTINUE TO THE GALLERY <span>↗</span></button>
+        </div>
+      </section>
+      <section class="celestia-event" id="celestiaEvent" hidden aria-live="polite">
+        <div class="autumn-explore-eyebrow" id="celestiaEventEyebrow">A CELESTIAL BIRTHDAY WISH</div>
+        <p id="celestiaEventText">The candles are glowing. Make a wish.</p>
+        <button id="celestiaEventAction" type="button">SKIP TO EXPLORING</button>
+      </section>
+      <section class="celestia-intro-prompt" id="celestiaIntroPrompt" hidden aria-live="polite">
+        <div class="autumn-explore-eyebrow">CELESTIA · A PLACE MADE TO CELEBRATE YOU</div>
+        <h2>Your paradise is waiting</h2>
+        <p>Walk the cloud gardens, discover a wish, and visit the birthday cake.</p>
+        <button id="celestiaExploreButton" type="button">EXPLORE PARADISE <span>↗</span></button>
+        <small>WASD to walk · mouse to look · E to interact · E at the gateway to return</small>
+      </section>
+      <section class="music-dock" id="musicDock" hidden aria-label="Winter ballroom music and dance controls">
+        <div class="music-heading"><span class="winter-song-title"><span class="autumn-song-live"><i></i><i></i><i></i><i></i></span>OUR WINTER WALTZ</span><span id="musicStatus">Ready for a little romance</span></div>
+        <div class="music-track"><span id="danceTrackName">Snowman · Sia</span></div>
+        <div class="music-controls">
+          <button id="dancePlayPause" disabled>PLAY</button><button id="danceRestart" disabled aria-label="Restart music and dance">↺</button>
+          <label class="volume-control">VOL <input id="danceVolume" type="range" min="0" max="1" step=".01" value=".72" aria-label="Music volume" /></label>
+          <label class="tempo-control">TEMPO <input id="danceTempo" type="number" min="55" max="150" step="1" value="90" aria-label="Dance tempo in beats per minute" /> BPM</label>
+        </div>
+        <input id="danceProgress" class="music-progress" type="range" min="0" max="1000" step="1" value="0" aria-label="Track position" disabled />
+        <div class="autumn-song-caption winter-song-caption" id="winterSongCaption" aria-live="polite"></div>
+        <div class="music-hint">A little snowfall, a little music, a moment together · M PLAY/PAUSE · R RESTART</div>
+        <audio id="ballroomAudio" preload="metadata"></audio>
+      </section>
+      <div class="winter-gate-prompt" id="winterGatePrompt" hidden>PRESS <b>E</b> TO RETURN THROUGH THE PORTAL</div>
+      <div class="autumn-nature-prompt" id="autumnNaturePrompt" hidden></div>
+      <section class="autumn-explore-prompt" id="autumnExplorePrompt" hidden aria-live="polite">
+        <div class="autumn-explore-eyebrow">A LITTLE NOTE FOR ECHHA</div>
+        <h2>A place for you</h2>
+        <p>Hi, dear Echha. I made this place because you once told me that whenever you feel like crying or having a bad day, looking up at the sky and talking about the things you see can make you feel happier again. I wish I could keep you from ever crying. I don’t know how long we’ll be together, and sometimes I worry that one day we may drift apart, even though I just want to be with you. Whenever you feel low and want someone by your side, come here and wander. At least in this world, I’ll be here with you. Just be happy, and always be yourself.</p>
+        <button id="autumnExploreButton" type="button">EXPLORE AUTUMN REVERIE <span>↗</span></button>
+        <small>WASD to walk · mouse to look · E to interact · E at the arch to return</small>
+      </section>
+      <div class="autumn-controls" id="autumnControls" hidden aria-label="Autumn environment controls">
+        <span>NATURE AMBIENCE · ALWAYS ON</span>
+      </div>
+      <section class="autumn-song" id="autumnSong" hidden aria-label="Autumn soundtrack">
+        <div class="autumn-song-heading"><span class="autumn-song-live"><i></i><i></i><i></i><i></i></span><span id="autumnSongTitle">I WANNA BE YOURS · ARCTIC MONKEYS</span><button id="autumnSongToggle" type="button" aria-label="Pause soundtrack">Ⅱ</button><label class="autumn-track-volume" aria-label="Song volume">♪<input id="autumnTrackVolume" type="range" min="0" max="1" step=".01" value=".62" /></label></div>
+        <audio id="autumnTrack" preload="metadata" src="/audio/autumn-wanna-be-yours.mp3"></audio>
+        <div class="autumn-song-caption" id="autumnSongCaption" aria-live="polite"></div>
+      </section>
+      <section class="conversation winter-conversation" id="winterConversation" hidden aria-live="polite">
+        <div class="speaker">POKIEE POTATAO <span>❤️</span> YOUR MUSEUM GUIDE</div>
+        <p id="winterDialogue">Hello, my dear cutie-cutie! This is another trend I’ve wanted to try with you. In real life, we have neither snow nor the chance to dance together, so I made this place for us to complete one more trend together. Now, give me your hand, and let’s dance together here, at least.</p>
+        <div class="choices" id="winterChoices"></div>
+        <div class="conversation-hint">The snow is falling softly all around you</div>
+      </section>
+      <div class="scene-transition" id="sceneTransition"></div>
+      <section class="conversation" id="conversation" hidden aria-live="polite">
+        <div class="speaker">POKIEE POTATAO <span>❤️</span> TUN TUN · YOUR GUIDE &amp; VISITOR</div>
+        <p id="dialogue">Welcome to our own world, my lady. I created this place for you and me, where society cannot come between us. Now, allow me to guide you and share a marvelous time together.</p>
+        <div class="choices" id="choices"><button id="yes">YES, LET'S GO <span>↗</span></button><button id="no">I'LL EXPLORE ALONE</button></div>
+        <div class="conversation-hint" id="conversationHint">Choose how you would like to explore</div>
+      </section>
+      <section class="birthday-intro" id="birthdayIntro" aria-live="polite">
+        <canvas id="birthdayFireworks" aria-hidden="true"></canvas>
+        <div class="birthday-opening" id="birthdayOpening"><div class="birthday-sparkle">✦ &nbsp; ✨ &nbsp; ✦</div><h1>Happy Birthday,<br/><em>Echha!</em></h1><p>Today, the whole world gets a little brighter because you were born. 🎂💗</p></div>
+        <div class="birthday-letter" id="birthdayLetter" hidden>
+          <div class="birthday-letter-eyebrow">A LETTER MADE WITH LOVE &nbsp; ✨</div>
+          <h2>For my dearest Rasmalai 💗</h2>
+          <div class="birthday-letter-copy">
+            <p>The day I’ve been waiting for is finally here—the day my Rasmalai was born! Happy, happy, happiest birthday, Echha! 🎂🎉💗</p>
+            <p>I won’t just wish for your dreams to come true; I’ll do everything I can to help make them happen. And if I can’t make something happen myself, I’ll still be right there beside you, cheering you on as you make it happen. Whenever you achieve something, I’ll clap the loudest—I’ll always be your biggest cheerleader. 👏✨</p>
+            <p>Umm, I can’t set off real fireworks right now, but this little celebration comes straight from my heart. Sometimes we don’t need to tell the whole world; we just need that one special person to know how happy we are for them. And you already know how important and special you are to me. ❤️</p>
+            <p>Once again, happy birthday, my cutie! 🥰🎂</p>
+            <p>Now, let me tell you about this place. It has six orbs, and each one holds something special I made or wrote for you. Please visit every place and take a good look around. I designed every little detail with so much care. I really hope you love it—and that I can bring a big smile to your face. 💫🫶🏻</p>
+          </div>
+          <button id="birthdayContinue" type="button">CONTINUE TO YOUR SURPRISE <span>↗</span></button>
+        </div>
+      </section>
+      <section class="welcome" id="welcome" hidden>
+        <div class="eyebrow">A WORLD TO WANDER</div>
+        <h1>Step into<br/><em>the extraordinary.</em></h1>
+        <p>Take your time. There is a whole world waiting beyond the doors.</p>
+        <button id="enter">ENTER THE MUSEUM <span>↗</span></button>
+        <div class="keys" aria-label="Museum controls before entering">
+          <span><b>W / S</b><small>FORWARD / BACK</small></span><span><b>A / D</b><small>STRAFE</small></span>
+          <span><b>↑ / ↓</b><small>FORWARD / BACK</small></span><span><b>MOUSE</b><small>LOOK AROUND</small></span>
+          <span><b>SHIFT</b><small>RUN</small></span><span><b>E</b><small>INTERACT</small></span><span><b>ESC</b><small>PAUSE</small></span>
+        </div>
+      </section>
+      <div class="pause" id="pause" hidden><div>PAUSED</div><button id="resume">RETURN TO THE HALL</button><small>Press ESC to resume</small></div>
+      <div class="footline"><span>EST. MMXXV</span><span>TAKE A BREATH · LOOK AROUND</span><span>01 — 07</span></div>
+      <div id="error" class="error" hidden></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
