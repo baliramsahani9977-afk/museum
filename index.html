@@ -4,13 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#111719" />
-    <title>Museum — The Grand Hall</title>
+    <title>A Birthday World for Echha</title>
   </head>
   <body>
     <div id="app">
-      <section class="orientation-guide" id="orientationGuide" aria-live="polite"><div class="orientation-phone">▯<span>↻</span></div><h2>Turn your phone sideways</h2><p>This museum is designed for landscape. Rotate your phone or tablet to begin exploring.</p></section>
+      <section class="orientation-guide" id="orientationGuide" aria-live="polite"><div class="orientation-phone">▯<span>↻</span></div><h2>Turn your phone sideways</h2><p>This birthday world is made for landscape. Rotate your phone or tablet to begin exploring.</p></section>
       <div class="vignette"></div>
-      <div class="topline"><span class="mark">M</span><span>MUSEUM <i>OF HUMAN HISTORY</i></span><span class="location">THE GRAND HALL</span></div>
+      <div class="topline"><span class="mark">♡</span><span>A WORLD <i>MADE JUST FOR YOU</i></span><span class="location">ECHHA’S BIRTHDAY</span></div>
       <div class="crosshair"><span></span><span></span></div>
       <div class="reticle-label">EXPLORE</div>
       <div class="portrait-reveal-prompt" id="portraitRevealPrompt" hidden><span>THE PORTRAIT IS WAITING</span><button id="portraitRevealButton" type="button">LIFT THE RED CURTAIN</button><small>PRESS E OR TAP TO REVEAL</small></div>
@@ -21,7 +21,7 @@
       <div class="orb-prompt autumn-orb-prompt" id="autumnOrbPrompt" hidden>CLICK THE ORB OR PRESS <b>E</b><span>A MOMENT TOGETHER</span></div>
       <div class="orb-prompt celestia-orb-prompt" id="celestiaOrbPrompt" hidden>CLICK THE ORB OR PRESS <b>E</b><span>CELESTIA · THE HEAVENLY BIRTHDAY PARADISE</span></div>
       <div class="orb-prompt obsession-orb-prompt" id="obsessionOrbPrompt" hidden>CLICK THE ORB OR PRESS <b>E</b><span>THINGS I AM OBSESSED WITH</span></div>
-      <div class="winter-hud" id="winterHud" hidden><span>ENCHANTED WINTER BALLROOM</span><button id="returnMuseum">↩ &nbsp; RETURN TO MUSEUM</button></div>
+      <div class="winter-hud" id="winterHud" hidden><span>ENCHANTED WINTER BALLROOM</span><button id="returnMuseum">↩ &nbsp; RETURN TO YOUR BIRTHDAY WORLD</button></div>
       <section class="wish-welcome" id="wishWelcome" hidden aria-live="polite" aria-label="A personal welcome to the wishing universe">
         <div class="wish-welcome-card">
           <div class="wish-welcome-eyebrow">A LITTLE NOTE FOR YOU <span>✦</span> 11:11</div>
@@ -65,7 +65,7 @@
         <div class="celestia-welcome-card obsession-welcome-card">
           <div class="celestia-welcome-eyebrow">A LITTLE PLACE MADE FROM THE HEART <span>♡</span></div>
           <div class="celestia-welcome-scroll obsession-welcome-scroll"><p id="obsessionWelcomeCopy">Hello my dear, umm my dearest, sbse sbse sbse dearest.....😌💗<br/><br/>You are never the part of my plan in life, but suddenly you came and became so much close that now thinking of getting away from you feels like losing the whole world. I don't know what I am to you, but for sure, for me, you are my everything. 💫😌❤️<br/><br/>Ik Ik, today is your birthday and here everything must belong to you, but this one little place I created for myself, just to see you, to admire you and to keep some of my favourite moments of you close to my heart. Actually, this place I am creating in December, so I used some selected photos and the best part is, I also added some of your chatpata chatpata photos here....😚🥹<br/><br/>Maybe words kabhi utna express nahi kar paayenge jitna mera dil feel karta hai, but still, I tried to put a little piece of my heart here. 🥺💗<br/><br/>And haan, birthday toh aaj hai, but celebrating your existence is something I would never want to limit to just one day. You deserve all the happiness, all the love and all the beautiful little moments life has to offer.<br/><br/><strong>Happy Birthday, my dearest!</strong> 😚❤️<br/><br/>Bas aise hi rehiyega, aur meri life mein apni iss special si jagah ko kabhi mat badaliyega. 🫶🏻✨<br/><br/><strong>Ab aap thoda mere dil ke andar dekhiye, kya haiii... 😌💫❤️</strong></p></div>
-          <button id="obsessionWelcomeContinue" type="button">CONTINUE TO THE GALLERY <span>↗</span></button>
+          <button id="obsessionWelcomeContinue" type="button">CONTINUE EXPLORING <span>↗</span></button>
         </div>
       </section>
       <section class="celestia-event" id="celestiaEvent" hidden aria-live="polite">
@@ -111,7 +111,7 @@
         <div class="autumn-song-caption" id="autumnSongCaption" aria-live="polite"></div>
       </section>
       <section class="conversation winter-conversation" id="winterConversation" hidden aria-live="polite">
-        <div class="speaker">POKIEE POTATAO <span>❤️</span> YOUR MUSEUM GUIDE</div>
+        <div class="speaker">POKIEE POTATAO <span>❤️</span> YOUR BIRTHDAY GUIDE</div>
         <p id="winterDialogue">Hello, my dear cutie-cutie! This is another trend I’ve wanted to try with you. In real life, we have neither snow nor the chance to dance together, so I made this place for us to complete one more trend together. Now, give me your hand, and let’s dance together here, at least.</p>
         <div class="choices" id="winterChoices"></div>
         <div class="conversation-hint">The snow is falling softly all around you</div>
@@ -125,7 +125,7 @@
       </section>
       <section class="birthday-intro" id="birthdayIntro" aria-live="polite">
         <canvas id="birthdayFireworks" aria-hidden="true"></canvas>
-        <div class="birthday-opening" id="birthdayOpening"><div class="birthday-sparkle">✦ &nbsp; ✨ &nbsp; ✦</div><h1>Happy Birthday,<br/><em>Echha!</em></h1><p>Today, the whole world gets a little brighter because you were born. 🎂💗</p></div>
+        <div class="birthday-opening" id="birthdayOpening"><div class="birthday-sparkle">✦ &nbsp; ✨ &nbsp; ✦</div><h1>Happy Birthday,<br/><em>Echha!</em></h1><p>Today, the whole world gets a little brighter because you were born. 🎂💗</p><button id="birthdayReadLetter" type="button">TAP ANYWHERE TO CONTINUE <span>↗</span></button></div>
         <div class="birthday-letter" id="birthdayLetter" hidden>
           <div class="birthday-letter-eyebrow">A LETTER MADE WITH LOVE &nbsp; ✨</div>
           <h2>For my dearest Rasmalai 💗</h2>
@@ -143,8 +143,8 @@
         <div class="eyebrow">A WORLD TO WANDER</div>
         <h1>Step into<br/><em>the extraordinary.</em></h1>
         <p>Take your time. There is a whole world waiting beyond the doors.</p>
-        <button id="enter">ENTER THE MUSEUM <span>↗</span></button>
-        <div class="keys" aria-label="Museum controls before entering">
+        <button id="enter">OPEN YOUR BIRTHDAY GIFT <span>↗</span></button>
+        <div class="keys" aria-label="Birthday world controls before entering">
           <span><b>W / S</b><small>FORWARD / BACK</small></span><span><b>A / D</b><small>STRAFE</small></span>
           <span><b>↑ / ↓</b><small>FORWARD / BACK</small></span><span><b>MOUSE</b><small>LOOK AROUND</small></span>
           <span><b>SHIFT</b><small>RUN</small></span><span><b>E</b><small>INTERACT</small></span><span><b>ESC</b><small>PAUSE</small></span>

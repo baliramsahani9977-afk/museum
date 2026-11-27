@@ -12,8 +12,8 @@ test('the fifth orb creates six explorable gallery sections with PDF photos and 
   assert.ok(gallery.photoDisplays.every(display => display.group.visible && display.placeholder.visible));
   assert.ok(gallery.scene.getObjectByName('Grand entrance marble column') instanceof THREE.Mesh);
   assert.ok(gallery.scene.getObjectByName('High coffered exhibition ceiling') instanceof THREE.Mesh);
-  assert.equal(gallery.photoDisplays.filter(display => display.photoSource).length, 23);
-  assert.equal(gallery.photoDisplays.filter(display => !display.photoSource).length, 4, 'four extra stands stay ready for future photos');
+  assert.equal(gallery.photoDisplays.filter(display => display.photoSource).length, 27);
+  assert.equal(gallery.photoDisplays.filter(display => !display.photoSource).length, 0, 'all 27 gallery stands are filled with the supplied photos');
   assert.ok(gallery.photoDisplays.every(display => display.placeholder.material.map === null), 'gallery has no stock or substituted photos in non-browser builds');
   assert.equal(gallery.collides(0, 60), false, 'entrance remains open and walkable');
   assert.equal(gallery.collides(0, 67), true, 'each stand has a collision area');

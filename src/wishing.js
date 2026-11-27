@@ -131,7 +131,7 @@ export function buildWishingUniverse(THREE) {
       if (row < rows && col < cols) { const a = row * (cols + 1) + col, b = a + 1, c0 = a + cols + 1, d = c0 + 1; indices.push(a, c0, b, b, c0, d); }
     }
     const geometry = new THREE.BufferGeometry(); geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3)); geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3)); geometry.setIndex(indices);
-    const mesh = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide, transparent: true, opacity: .16 + layer * .018, blending: THREE.AdditiveBlending, depthWrite: false }));
+    const mesh = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ color: '#ffffff', vertexColors: true, side: THREE.DoubleSide, transparent: true, opacity: .16 + layer * .018, blending: THREE.AdditiveBlending, depthWrite: false }));
     mesh.name = 'animated aurora curtain'; mesh.rotation.y=layer*Math.PI/3; scene.add(mesh); auroraMeshes.push(mesh); auroraBases.push(base);
   }
 
@@ -238,7 +238,7 @@ export function buildWishingUniverse(THREE) {
   const portalRing = new THREE.Mesh(new THREE.TorusGeometry(2.18, .075, 10, 56), archMaterial); portalRing.position.set(0, 4.1, -.18); returnArch.add(portalRing);
   const portalAura = createAura(THREE, returnArch, { name: 'celestial return portal', color: '#929eff', accent: '#cbb9ff', radius: 2.35, intensity: 28, distance: 22, particles: 64, beam: true, beamLength: 14, beamDirection: -1 });
   portalAura.root.position.set(0, 4.1, 0);
-  const returnLabel = makeTextMesh(THREE, 'BACK TO THE MUSEUM', '', 5.8, .8, { titleSize: 42, shadow: '#aab7ff' }); returnLabel.position.set(0, 9.4, 0); returnArch.add(returnLabel);
+  const returnLabel = makeTextMesh(THREE, 'BACK TO YOUR BIRTHDAY WORLD', '', 5.8, .8, { titleSize: 42, shadow: '#aab7ff' }); returnLabel.position.set(0, 9.4, 0); returnArch.add(returnLabel);
 
   const obstacles = peaks.map(peak => ({ x: peak.position.x, z: peak.position.z, r: 2.8 }));
   function collides(x, z, radius = .38) {

@@ -13,10 +13,10 @@ test('the wishing universe is a separate navigable 3D environment with aurora, s
   assert.ok(room.scene.getObjectByName('visible magnetic field line') instanceof THREE.Mesh);
   assert.ok(room.scene.getObjectByName('flowing magnetic particles') instanceof THREE.Points);
   assert.ok(room.scene.getObjectByName('shooting star with luminous trail') instanceof THREE.Line);
-  assert.equal(room.scene.children.filter(object => object.children?.some(child => child.name === 'shooting star with luminous trail')).length, 8);
+  assert.equal(room.scene.children.filter(object => object.children?.some(child => child.name === 'shooting star with luminous trail')).length, 24);
   assert.ok(room.scene.getObjectByName('distant universe stars') instanceof THREE.Points);
-  assert.equal(room.fieldLineCount, 9);
-  assert.equal(room.starCount, 1750);
+  assert.equal(room.fieldLineCount, 15);
+  assert.equal(room.starCount, 6800);
   assert.equal(room.collides(0, 15), false);
   assert.equal(room.collides(80, 15), true);
   room.update(1 / 60, 1.2);
@@ -29,6 +29,6 @@ test('the 11:11 destination orb is distinct, interactive geometry with a star fi
   assert.equal(wish.orb.name, '11:11 — Make Your Wish');
   assert.equal(wish.group.name, '11:11 Make Your Wish destination orb');
   assert.ok(museum.getObjectByName('11:11 Make Your Wish destination orb'));
-  assert.equal(wish.group.children.find(child => child instanceof THREE.Points).geometry.attributes.position.count, 180);
+  assert.equal(wish.group.children.find(child => child instanceof THREE.Points).geometry.attributes.position.count, 360);
   wish.update(1.4, true);
 });

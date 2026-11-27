@@ -100,7 +100,7 @@ export function createObsessionOrb(THREE, parent, position = MUSEUM_ORB_POSITION
   const core = new THREE.Mesh(new THREE.SphereGeometry(.76, 36, 28), coreMaterial); core.name = 'Things I Am Obsessed With orb core'; core.castShadow = true; group.add(core);
   const haloMaterial = new THREE.MeshStandardMaterial({ color: '#efd18b', emissive: '#a67730', emissiveIntensity: .36, metalness: .76, roughness: .22 });
   for (const tilt of [[Math.PI / 2.15, 0, .12], [.3, .55, -.4]]) { const ring = new THREE.Mesh(new THREE.TorusGeometry(1.08, .035, 10, 64), haloMaterial); ring.rotation.set(...tilt); group.add(ring); }
-  const label = worldLabel(THREE, 'THINGS I AM OBSESSED WITH', 'THE PRIVATE PHOTOGRAPHY EXHIBITION'); label.name = '3D inscription: THINGS I AM OBSESSED WITH'; label.scale.set(.38, .38, 1); label.position.set(0, 1.62, 0); group.add(label);
+  const label = worldLabel(THREE, 'THINGS I AM OBSESSED WITH', 'A LITTLE BIRTHDAY GIFT MADE FOR YOU'); label.name = '3D inscription: THINGS I AM OBSESSED WITH'; label.scale.set(.38, .38, 1); label.position.set(0, 1.62, 0); group.add(label);
   const aura = createAura(THREE, group, { name: 'Things I Am Obsessed With orb aura', color: '#f2d29a', accent: '#fff3d8', radius: .9, intensity: 21, distance: 14, particles: 46 });
   return { group, core, activate: aura.activate, setReducedEffects: aura.setReducedEffects, update(dt, time, hovered = false) { aura.update(dt, time); core.scale.setScalar(1 + Math.sin(time * 1.25) * .035 + (hovered ? .06 : 0)); coreMaterial.emissiveIntensity = .72 + aura.activation * .8 + (hovered ? .24 : 0); group.rotation.y = Math.sin(time * .25) * .05; } };
 }
@@ -162,7 +162,7 @@ export function buildObsessionGallery(THREE) {
     const capital = new THREE.Mesh(new THREE.CylinderGeometry(1.45, 1, 1.1, 24), materials.gold); capital.position.set(x, 19.1, 99.9); scene.add(capital);
   }
   addBox(THREE, scene, 'Grand entrance gold canopy', materials.gold, [36, .65, 4], [0, 21.5, 101.5]);
-  const entryTitle = worldLabel(THREE, 'THINGS I AM OBSESSED WITH', 'A PRIVATE PHOTOGRAPHY EXHIBITION'); entryTitle.name = 'Grand entrance exhibition inscription'; entryTitle.scale.set(1.05, 1.05, 1); entryTitle.position.set(0, 26.5, 97.2); scene.add(entryTitle);
+  const entryTitle = worldLabel(THREE, 'THINGS I AM OBSESSED WITH', 'A LITTLE BIRTHDAY GIFT MADE FOR YOU'); entryTitle.name = 'Birthday dedication inscription'; entryTitle.scale.set(1.05, 1.05, 1); entryTitle.position.set(0, 26.5, 97.2); scene.add(entryTitle);
   // Slim ceiling coves give the long hall a quiet, warm architectural glow.
   for (const x of [-57, 57]) {
     const cove = new THREE.PointLight('#f2d8ad', 96, 34, 1.7); cove.position.set(x, 23, -2); scene.add(cove);
@@ -171,12 +171,12 @@ export function buildObsessionGallery(THREE) {
 
   const photoDisplays = [], obstacles = [];
   const sectionDefinitions = [
-    { title: 'GRAND ENTRANCE GALLERY', subtitle: 'A FIRST LOOK', stands: [[-27, 67, 0], [0, 67, 0], [27, 67, 0]] },
-    { title: 'MAIN CENTRAL EXHIBITION', subtitle: 'THE HEART OF THE COLLECTION', stands: [[-22, 31, 0], [-7.5, 31, 0], [7.5, 31, 0], [22, 31, 0], [-22, 3, 0], [-7.5, 3, 0], [7.5, 3, 0], [22, 3, 0]] },
-    { title: 'LEFT EXHIBITION WING', subtitle: 'A QUIETER CORNER', stands: [-48, -21, 6, 33].map(z => [-45, z, Math.PI / 2]) },
-    { title: 'RIGHT EXHIBITION WING', subtitle: 'MOMENTS IN A DIFFERENT LIGHT', stands: [-48, -21, 6, 33].map(z => [45, z, -Math.PI / 2]) },
-    { title: 'SPECIAL HIGHLIGHT EXHIBITION', subtitle: 'A FEW MOMENTS HELD CLOSE', stands: [[-26, -70, 0], [0, -70, 0], [26, -70, 0]], highlight: true },
-    { title: 'GRAND FINAL EXHIBITION WALL', subtitle: 'UNTIL THE NEXT MEMORY', stands: [[-43, -94, 0], [-21.5, -94, 0], [0, -94, 0], [21.5, -94, 0], [43, -94, 0]] }
+    { title: 'WELCOME TO YOUR WORLD', subtitle: 'A LITTLE SOMETHING MADE FOR YOU', stands: [[-27, 67, 0], [0, 67, 0], [27, 67, 0]] },
+    { title: 'LITTLE MOMENTS, BIG FEELINGS', subtitle: 'MEMORIES I HOLD CLOSE', stands: [[-22, 31, 0], [-7.5, 31, 0], [7.5, 31, 0], [22, 31, 0], [-22, 3, 0], [-7.5, 3, 0], [7.5, 3, 0], [22, 3, 0]] },
+    { title: 'MEMORIES TO KEEP CLOSE', subtitle: 'A QUIETER CORNER, JUST FOR YOU', stands: [-48, -21, 6, 33].map(z => [-45, z, Math.PI / 2]) },
+    { title: 'YOUR BRIGHTEST MOMENTS', subtitle: 'LITTLE THINGS THAT MAKE ME SMILE', stands: [-48, -21, 6, 33].map(z => [45, z, -Math.PI / 2]) },
+    { title: 'MADE ESPECIALLY FOR YOU', subtitle: 'A FEW MOMENTS HELD CLOSE', stands: [[-26, -70, 0], [0, -70, 0], [26, -70, 0]], highlight: true },
+    { title: 'A FEW WORDS FROM MY HEART', subtitle: 'UNTIL OUR NEXT MEMORY', stands: [[-43, -94, 0], [-21.5, -94, 0], [0, -94, 0], [21.5, -94, 0], [43, -94, 0]] }
   ];
   sectionDefinitions.forEach((section, sectionIndex) => {
     const centerZ = section.stands.reduce((sum, stand) => sum + stand[1], 0) / section.stands.length;

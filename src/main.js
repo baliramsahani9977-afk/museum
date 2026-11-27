@@ -207,6 +207,7 @@ const celestiaRoom=buildCelestia(THREE);
 const celestiaOrb=createCelestiaOrb(THREE,museumScene);
 const obsessionRoom=buildObsessionGallery(THREE);
 const obsessionOrb=createObsessionOrb(THREE,museumScene);
+const galleryAudio=new Audio('/audio/gallery-theme.mpeg');galleryAudio.loop=true;galleryAudio.volume=.62;
 let inCelestia=false,celestiaHovered=false,celestiaOrbNear=false,celestiaSnapshot=null;
 let inObsession=false,obsessionHovered=false,obsessionOrbNear=false,obsessionSnapshot=null,obsessionEntered=false;
 let celestiaProfile=normalizeCelestiaProfile(),celestiaNoticeTimer=0,celestiaPromptTimer=0;
@@ -275,20 +276,20 @@ function openConversation(text,mode='choice'){
     const responseRow=document.createElement('div');responseRow.className='tour-response-row';
     const yes=document.createElement('button');yes.id='yes';yes.innerHTML='YES, LET\'S GO <span>↗</span>';yes.addEventListener('click',acceptTour);
     const no=document.createElement('button');no.id='no';no.textContent='I\'LL EXPLORE ALONE';no.addEventListener('click',declineTour);
-    responseRow.append(yes,no);choices.append(responseRow);hint.textContent='Choose a destination for POKIEE POTATAO to lead TUN TUN to, or explore the museum your own way.';
+    responseRow.append(yes,no);choices.append(responseRow);hint.textContent='Choose a special place for POKIEE POTATAO to take TUN TUN, or explore your birthday world together.';
   }else{
     const continueButton=document.createElement('button');continueButton.textContent='CONTINUE EXPLORING';continueButton.addEventListener('click',()=>{dialogueOpen=false;conversation.hidden=true;tourMode=false;tourNote.hidden=true;requestLock()});choices.append(continueButton);hint.textContent='The guide has shown you the grand hall';
   }
   if(locked)document.exitPointerLock();
 }
 function beginMuseum(){started=true;flow='greeting';document.body.classList.add('started');document.querySelector('#welcome').style.display='none';requestLock()}
-const birthdayIntro=document.querySelector('#birthdayIntro'),birthdayOpening=document.querySelector('#birthdayOpening'),birthdayLetter=document.querySelector('#birthdayLetter'),birthdayContinue=document.querySelector('#birthdayContinue'),birthdayCanvas=document.querySelector('#birthdayFireworks'),birthdayContext=birthdayCanvas.getContext('2d');
+const birthdayIntro=document.querySelector('#birthdayIntro'),birthdayOpening=document.querySelector('#birthdayOpening'),birthdayLetter=document.querySelector('#birthdayLetter'),birthdayReadLetter=document.querySelector('#birthdayReadLetter'),birthdayContinue=document.querySelector('#birthdayContinue'),birthdayCanvas=document.querySelector('#birthdayFireworks'),birthdayContext=birthdayCanvas.getContext('2d');
 const birthdaySparks=[];let birthdayFrame=0,birthdayLastBurst=0;
 function resizeBirthdayCanvas(){const ratio=Math.min(devicePixelRatio||1,2);birthdayCanvas.width=Math.round(innerWidth*ratio);birthdayCanvas.height=Math.round(innerHeight*ratio);birthdayCanvas.style.width=`${innerWidth}px`;birthdayCanvas.style.height=`${innerHeight}px`;birthdayContext.setTransform(ratio,0,0,ratio,0,0)}
 function addBirthdayBurst(){const x=innerWidth*(.12+Math.random()*.76),y=innerHeight*(.12+Math.random()*.55),colors=['#ffe6a6','#ff8daa','#ffc4d8','#fff5e2','#d9c2ff'];for(let i=0;i<66;i++){const angle=Math.PI*2*i/66+Math.random()*.06,speed=1.1+Math.random()*3.7;birthdaySparks.push({x,y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,life:55+Math.random()*28,size:1+Math.random()*2.3,color:colors[Math.floor(Math.random()*colors.length)]})}}
 function animateBirthdayFireworks(now){birthdayContext.clearRect(0,0,innerWidth,innerHeight);if(now-birthdayLastBurst>720){addBirthdayBurst();birthdayLastBurst=now}for(let i=birthdaySparks.length-1;i>=0;i--){const spark=birthdaySparks[i];spark.x+=spark.vx;spark.y+=spark.vy;spark.vy+=.035;spark.vx*=.992;spark.life--;if(spark.life<=0){birthdaySparks.splice(i,1);continue}birthdayContext.globalAlpha=Math.min(1,spark.life/22);birthdayContext.fillStyle=spark.color;birthdayContext.shadowColor=spark.color;birthdayContext.shadowBlur=13;birthdayContext.beginPath();birthdayContext.arc(spark.x,spark.y,spark.size,0,Math.PI*2);birthdayContext.fill()}birthdayContext.globalAlpha=1;birthdayContext.shadowBlur=0;birthdayFrame=requestAnimationFrame(animateBirthdayFireworks)}
 resizeBirthdayCanvas();window.addEventListener('resize',resizeBirthdayCanvas);birthdayFrame=requestAnimationFrame(animateBirthdayFireworks);
-setTimeout(()=>{birthdayOpening.hidden=true;birthdayLetter.hidden=false},3600);
+birthdayIntro.addEventListener('click',()=>{if(birthdayOpening.hidden)return;birthdayOpening.hidden=true;birthdayLetter.hidden=false});
 birthdayContinue.addEventListener('click',()=>{cancelAnimationFrame(birthdayFrame);birthdayIntro.hidden=true;document.querySelector('#welcome').hidden=false});
 function acceptTour(){dialogueOpen=false;conversation.hidden=true;tourMode=true;flow='tour';tourWaypoint=0;tourNote.hidden=false;tourNote.textContent='GUIDED TOUR  ·  FOLLOW POKIEE POTATAO';requestLock()}
 function declineTour(){dialogueOpen=false;conversation.hidden=true;tourMode=false;flow='independent';guide.root.rotation.y=Math.PI;requestLock()}
@@ -598,7 +599,7 @@ function returnToMuseum(){
   if(returningFromWish){wishIntroActive=false;wishIntroPhase='idle';wishWelcome.hidden=true;wishFormOverlay.hidden=true;wishResultOverlay.hidden=true;wishingRoom.resetWishCelebration();}
   if(returningFromAutumn){autumnControls.hidden=true;autumnNaturePrompt.hidden=true;autumnExplorePrompt.hidden=true;autumnScenic=false;autumnExploreStarted=false;autumnAudio.setMuted(true);stopAutumnSong()}
   if(returningFromCelestia){clearInterval(celestiaMessageTimer);celestiaMessageTimer=0;celestiaNotice.hidden=true;celestiaInteractionPrompt.hidden=true;celestiaIntroPrompt.hidden=true;celestiaWelcome.hidden=true;celestiaEvent.hidden=true;celestiaWishPrompt.hidden=true;celestiaOrbPrompt.hidden=true;}
-  if(returningFromObsession)obsessionWelcome.hidden=true;
+  if(returningFromObsession){obsessionWelcome.hidden=true;galleryAudio.pause();galleryAudio.currentTime=0;}
   const sourceScene=returningFromWinter?winterRoom.scene:returningFromWish?wishingRoom.scene:returningFromAutumn?autumnRoom.scene:returningFromCelestia?celestiaRoom.scene:obsessionRoom.scene;
   const sourceRoom=returningFromWinter?winterRoom:returningFromWish?wishingRoom:returningFromAutumn?autumnRoom:returningFromCelestia?celestiaRoom:obsessionRoom;
   const snapshot=returningFromWinter?museumSnapshot:returningFromWish?wishSnapshot:returningFromAutumn?autumnSnapshot:returningFromCelestia?celestiaSnapshot:obsessionSnapshot;
@@ -615,7 +616,7 @@ function returnToMuseum(){
     player.position.set(snapshot.player.x,snapshot.player.y,snapshot.player.z);player.yaw=snapshot.player.yaw;player.pitch=snapshot.player.pitch;
     flow=snapshot.flow;tourMode=snapshot.tourMode;tourWaypoint=snapshot.tourWaypoint;tourNote.hidden=!tourMode;
     activeScene=museumScene;inWinter=false;inWish=false;inAutumn=false;inCelestia=false;inObsession=false;obsessionEntered=false;dialogueOpen=false;winterHud.hidden=true;musicDock.hidden=true;winterFlow='arrival';wishSnapshot=null;autumnSnapshot=null;celestiaSnapshot=null;obsessionSnapshot=null;
-    document.querySelector('.location').textContent='THE GRAND HALL';
+    document.querySelector('.location').textContent='ECHHA’S BIRTHDAY';
     setTimeout(()=>{sceneTransition.classList.remove('active');sceneTransitioning=false;},80);
   },1080);
 }
@@ -629,7 +630,7 @@ document.querySelector('#celestiaExploreButton').addEventListener('click',beginC
 celestiaWelcomeContinue.addEventListener('click',()=>{if(!inCelestia||celestiaIntro.phase!=='welcome')return;clearInterval(celestiaMessageTimer);celestiaMessageTimer=0;celestiaWelcome.hidden=true;celestiaIntro.phase='reveal';celestiaIntro.elapsed=0;dialogueOpen=false;if(!locked)requestLock()});
 document.querySelector('#celestiaWishButton').addEventListener('click',startCelestiaCakeCeremony);
 document.querySelector('#celestiaEventAction').addEventListener('click',finishCelestiaCutscene);
-obsessionWelcomeContinue.addEventListener('click',()=>{if(!inObsession||obsessionWelcome.hidden)return;obsessionWelcome.hidden=true;dialogueOpen=false;requestLock()});
+obsessionWelcomeContinue.addEventListener('click',()=>{if(!inObsession||obsessionWelcome.hidden)return;obsessionWelcome.hidden=true;dialogueOpen=false;galleryAudio.play().catch(()=>{});requestLock()});
 autumnSongToggle.addEventListener('click',()=>{if(autumnTrack.paused){autumnTrack.play().then(()=>{autumnSongPlaying=true;autumnSong.classList.remove('paused');autumnSongToggle.textContent='Ⅱ';autumnSongToggle.setAttribute('aria-label','Pause soundtrack')}).catch(()=>{autumnSongPlaying=false;autumnSong.classList.add('paused')})}else{autumnTrack.pause();autumnSongPlaying=false;autumnSong.classList.add('paused');autumnSongToggle.textContent='▶';autumnSongToggle.setAttribute('aria-label','Play soundtrack')}});
 autumnTrack.volume=Number(autumnTrackVolume.value);
 autumnTrackVolume.addEventListener('input',()=>{autumnTrack.volume=Number(autumnTrackVolume.value)});
@@ -1042,7 +1043,7 @@ function animate(now){
     if(guideStep.arrived&&Math.hypot(visitor.root.position.x-guide.root.position.x,visitor.root.position.z-guide.root.position.z)<3.4){guide.upper.rotation.y=Math.sin(clock*2.2)*.06;guide.armPivots[1].rotation.z=-.55;}
     if(guideStep.arrived&&Math.hypot(visitor.root.position.x-guide.root.position.x,visitor.root.position.z-guide.root.position.z)<3.8){
       if(tourWaypoint<tourPath.length-1){tourWaypoint++;}
-      else{tourMode=false;flow='tourComplete';guide.upper.rotation.y=0;openConversation('And here is one of the hall’s treasured sculptures. The light catches every carved facet. I hope you enjoy exploring the rest of the museum.', 'end')}
+      else{tourMode=false;flow='tourComplete';guide.upper.rotation.y=0;openConversation('And here is one of this world’s little treasures. I hope you enjoy exploring every special place I made for you.', 'end')}
     }
     }
     if((locked||coarseInput)&&!dialogueOpen&&!tourMode&&(flow==='independent'||flow==='tourComplete')){
