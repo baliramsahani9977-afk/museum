@@ -7,7 +7,7 @@
     <title>A Birthday World for Echha</title>
   </head>
   <body>
-    <div id="app">
+    <div id="app" inert aria-hidden="true">
       <section class="orientation-guide" id="orientationGuide" aria-live="polite"><div class="orientation-phone">▯<span>↻</span></div><h2>Turn your phone sideways</h2><p>This birthday world is made for landscape. Rotate your phone or tablet to begin exploring.</p></section>
       <div class="vignette"></div>
       <div class="topline"><span class="mark">♡</span><span>A WORLD <i>MADE JUST FOR YOU</i></span><span class="location">ECHHA’S BIRTHDAY</span></div>
@@ -53,6 +53,7 @@
         <button class="celestia-wish-button" id="celestiaWishButton" type="button">MAKE A WISH · BLOW OUT THE CANDLES</button>
       </div>
       <div class="celestia-notice" id="celestiaNotice" hidden aria-live="polite"></div>
+      <div class="celestia-tap-message" id="celestiaTapMessage" hidden aria-live="polite">Be happy and happy birthday</div>
       <div class="celestia-interaction-prompt" id="celestiaInteractionPrompt" hidden></div>
       <section class="celestia-welcome" id="celestiaWelcome" hidden aria-label="A birthday message for you">
         <div class="celestia-welcome-card">
@@ -154,6 +155,10 @@
       <div class="footline"><span>EST. MMXXV</span><span>TAKE A BREATH · LOOK AROUND</span><span>01 — 07</span></div>
       <div id="error" class="error" hidden></div>
     </div>
+    <section class="birthday-lock-screen" aria-label="Birthday greeting">
+      <div class="birthday-lock-glow" aria-hidden="true"></div>
+      <p>Be Happy and Happy Birthday! ❤️</p>
+    </section>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

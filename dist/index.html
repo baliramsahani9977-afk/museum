@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#111719" />
     <title>A Birthday World for Echha</title>
-    <script type="module" crossorigin src="/assets/index-BRXIm91X.js"></script>
+    <script type="module" crossorigin src="/assets/index-u-Nabt3b.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/three-C3LPRbPl.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-Dpkh-ojl.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-BKCMt8mC.css">
   </head>
   <body>
-    <div id="app">
+    <div id="app" inert aria-hidden="true">
       <section class="orientation-guide" id="orientationGuide" aria-live="polite"><div class="orientation-phone">▯<span>↻</span></div><h2>Turn your phone sideways</h2><p>This birthday world is made for landscape. Rotate your phone or tablet to begin exploring.</p></section>
       <div class="vignette"></div>
       <div class="topline"><span class="mark">♡</span><span>A WORLD <i>MADE JUST FOR YOU</i></span><span class="location">ECHHA’S BIRTHDAY</span></div>
@@ -56,6 +56,7 @@
         <button class="celestia-wish-button" id="celestiaWishButton" type="button">MAKE A WISH · BLOW OUT THE CANDLES</button>
       </div>
       <div class="celestia-notice" id="celestiaNotice" hidden aria-live="polite"></div>
+      <div class="celestia-tap-message" id="celestiaTapMessage" hidden aria-live="polite">Be happy and happy birthday</div>
       <div class="celestia-interaction-prompt" id="celestiaInteractionPrompt" hidden></div>
       <section class="celestia-welcome" id="celestiaWelcome" hidden aria-label="A birthday message for you">
         <div class="celestia-welcome-card">
@@ -128,7 +129,7 @@
       </section>
       <section class="birthday-intro" id="birthdayIntro" aria-live="polite">
         <canvas id="birthdayFireworks" aria-hidden="true"></canvas>
-        <div class="birthday-opening" id="birthdayOpening"><div class="birthday-sparkle">✦ &nbsp; ✨ &nbsp; ✦</div><h1>Happy Birthday,<br/><em>Echha!</em></h1><p>Today, the whole world gets a little brighter because you were born. 🎂💗</p><button id="birthdayReadLetter" type="button">READ YOUR LETTER <span>↗</span></button></div>
+        <div class="birthday-opening" id="birthdayOpening"><div class="birthday-sparkle">✦ &nbsp; ✨ &nbsp; ✦</div><h1>Happy Birthday,<br/><em>Echha!</em></h1><p>Today, the whole world gets a little brighter because you were born. 🎂💗</p><button id="birthdayReadLetter" type="button">TAP ANYWHERE TO CONTINUE <span>↗</span></button></div>
         <div class="birthday-letter" id="birthdayLetter" hidden>
           <div class="birthday-letter-eyebrow">A LETTER MADE WITH LOVE &nbsp; ✨</div>
           <h2>For my dearest Rasmalai 💗</h2>
@@ -157,5 +158,9 @@
       <div class="footline"><span>EST. MMXXV</span><span>TAKE A BREATH · LOOK AROUND</span><span>01 — 07</span></div>
       <div id="error" class="error" hidden></div>
     </div>
+    <section class="birthday-lock-screen" aria-label="Birthday greeting">
+      <div class="birthday-lock-glow" aria-hidden="true"></div>
+      <p>Be Happy and Happy Birthday! ❤️</p>
+    </section>
   </body>
 </html>

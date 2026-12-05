@@ -213,11 +213,12 @@ let inObsession=false,obsessionHovered=false,obsessionOrbNear=false,obsessionSna
 let celestiaProfile=normalizeCelestiaProfile(),celestiaNoticeTimer=0,celestiaPromptTimer=0;
 const celestiaIntro={phase:'idle',elapsed:0};
 const celestiaCutscene={phase:'idle',elapsed:0};
-const celestiaWishPrompt=document.querySelector('#celestiaWishPrompt'),celestiaWishButton=document.querySelector('#celestiaWishButton'),celestiaNotice=document.querySelector('#celestiaNotice'),celestiaInteractionPrompt=document.querySelector('#celestiaInteractionPrompt'),celestiaWelcome=document.querySelector('#celestiaWelcome'),celestiaWelcomeCopy=document.querySelector('#celestiaWelcomeCopy'),celestiaWelcomeContinue=document.querySelector('#celestiaWelcomeContinue'),obsessionWelcome=document.querySelector('#obsessionWelcome'),obsessionWelcomeContinue=document.querySelector('#obsessionWelcomeContinue'),celestiaEvent=document.querySelector('#celestiaEvent'),celestiaEventText=document.querySelector('#celestiaEventText'),celestiaEventAction=document.querySelector('#celestiaEventAction'),celestiaIntroPrompt=document.querySelector('#celestiaIntroPrompt'),celestiaExploreButton=document.querySelector('#celestiaExploreButton'),celestiaOrbPrompt=document.querySelector('#celestiaOrbPrompt'),obsessionOrbPrompt=document.querySelector('#obsessionOrbPrompt');
+const celestiaWishPrompt=document.querySelector('#celestiaWishPrompt'),celestiaWishButton=document.querySelector('#celestiaWishButton'),celestiaNotice=document.querySelector('#celestiaNotice'),celestiaTapMessage=document.querySelector('#celestiaTapMessage'),celestiaInteractionPrompt=document.querySelector('#celestiaInteractionPrompt'),celestiaWelcome=document.querySelector('#celestiaWelcome'),celestiaWelcomeCopy=document.querySelector('#celestiaWelcomeCopy'),celestiaWelcomeContinue=document.querySelector('#celestiaWelcomeContinue'),obsessionWelcome=document.querySelector('#obsessionWelcome'),obsessionWelcomeContinue=document.querySelector('#obsessionWelcomeContinue'),celestiaEvent=document.querySelector('#celestiaEvent'),celestiaEventText=document.querySelector('#celestiaEventText'),celestiaEventAction=document.querySelector('#celestiaEventAction'),celestiaIntroPrompt=document.querySelector('#celestiaIntroPrompt'),celestiaExploreButton=document.querySelector('#celestiaExploreButton'),celestiaOrbPrompt=document.querySelector('#celestiaOrbPrompt'),obsessionOrbPrompt=document.querySelector('#obsessionOrbPrompt');
 let inWinter=false,winterFlow='arrival',winterIntroTimer=0,danceClock=0,danceCenter={x:0,z:7},winterHovered=false,winterOrbNear=false,winterGateNear=false,museumSnapshot=null;
 let inWish=false,wishHovered=false,wishOrbNear=false,wishSnapshot=null,sceneTransitioning=false,wishIntroActive=false,wishIntroPhase='idle',wishGuideArrived=false;
 let inAutumn=false,autumnHovered=false,autumnOrbNear=false,autumnSnapshot=null;
 let celestiaMessageTimer=0;
+let celestiaTapMessageTimer=0;
 const autumnAudio=createAutumnAmbience();
 let autumnScenic=true,autumnExploreStarted=false,autumnIntroElapsed=0,autumnPromptTimer=0;
 const autumnJourney={phase:'complete',elapsed:0,tourT:.05,kneelWeight:0,handWeight:0,handPoint:new THREE.Vector3(),cameraTarget:new THREE.Vector3(),cameraPosition:new THREE.Vector3()};
@@ -501,6 +502,7 @@ function updateCelestiaCutscene(dt){
 }
 function beginCelestiaDestination(){
   if(inCelestia||inWinter||inWish||inAutumn||inObsession||!started||dialogueOpen||sceneTransitioning)return;
+  clearTimeout(celestiaTapMessageTimer);celestiaTapMessage.hidden=false;celestiaTapMessageTimer=setTimeout(()=>{celestiaTapMessage.hidden=true;celestiaTapMessageTimer=0},6000);
   sceneTransitioning=true;celestiaSnapshot={visitor:{x:visitor.root.position.x,y:visitor.root.position.y,z:visitor.root.position.z,yaw:visitor.root.rotation.y},guide:{x:guide.root.position.x,y:guide.root.position.y,z:guide.root.position.z,yaw:guide.root.rotation.y},player:{x:player.position.x,y:player.position.y,z:player.position.z,yaw:player.yaw,pitch:player.pitch},flow,tourMode,tourWaypoint};
   inCelestia=true;flow='celestia';tourMode=false;dialogueOpen=true;celestiaOrb.activate();celestiaRoom.reset();celestiaRoom.setProfile(celestiaProfile);
   celestiaIntro.phase='welcome';celestiaIntro.elapsed=0;celestiaNoticeTimer=0;celestiaPromptTimer=0;
@@ -598,7 +600,7 @@ function returnToMuseum(){
   const returningFromWinter=inWinter,returningFromWish=inWish,returningFromAutumn=inAutumn,returningFromCelestia=inCelestia,returningFromObsession=inObsession;
   if(returningFromWish){wishIntroActive=false;wishIntroPhase='idle';wishWelcome.hidden=true;wishFormOverlay.hidden=true;wishResultOverlay.hidden=true;wishingRoom.resetWishCelebration();}
   if(returningFromAutumn){autumnControls.hidden=true;autumnNaturePrompt.hidden=true;autumnExplorePrompt.hidden=true;autumnScenic=false;autumnExploreStarted=false;autumnAudio.setMuted(true);stopAutumnSong()}
-  if(returningFromCelestia){clearInterval(celestiaMessageTimer);celestiaMessageTimer=0;celestiaNotice.hidden=true;celestiaInteractionPrompt.hidden=true;celestiaIntroPrompt.hidden=true;celestiaWelcome.hidden=true;celestiaEvent.hidden=true;celestiaWishPrompt.hidden=true;celestiaOrbPrompt.hidden=true;}
+  if(returningFromCelestia){clearTimeout(celestiaTapMessageTimer);celestiaTapMessageTimer=0;celestiaTapMessage.hidden=true;clearInterval(celestiaMessageTimer);celestiaMessageTimer=0;celestiaNotice.hidden=true;celestiaInteractionPrompt.hidden=true;celestiaIntroPrompt.hidden=true;celestiaWelcome.hidden=true;celestiaEvent.hidden=true;celestiaWishPrompt.hidden=true;celestiaOrbPrompt.hidden=true;}
   if(returningFromObsession){obsessionWelcome.hidden=true;galleryAudio.pause();galleryAudio.currentTime=0;}
   const sourceScene=returningFromWinter?winterRoom.scene:returningFromWish?wishingRoom.scene:returningFromAutumn?autumnRoom.scene:returningFromCelestia?celestiaRoom.scene:obsessionRoom.scene;
   const sourceRoom=returningFromWinter?winterRoom:returningFromWish?wishingRoom:returningFromAutumn?autumnRoom:returningFromCelestia?celestiaRoom:obsessionRoom;
