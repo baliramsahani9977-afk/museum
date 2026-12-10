@@ -1107,4 +1107,12 @@ function animate(now){
   }else{winterHovered=false;wishHovered=false;autumnHovered=false;celestiaHovered=false;obsessionHovered=false;winterOrbNear=false;wishOrbNear=false;autumnOrbNear=false;celestiaOrbNear=false;obsessionOrbNear=false;winterPrompt.hidden=true;wishPrompt.hidden=true;autumnPrompt.hidden=true;celestiaOrbPrompt.hidden=true;obsessionOrbPrompt.hidden=true}
   renderer.render(activeScene,camera)
 }requestAnimationFrame(animate);
+function openAutumnOrbOnLaunch(){
+  started=true;flow='independent';dialogueOpen=false;document.body.classList.add('started');
+  document.querySelector('#welcome').hidden=true;document.querySelector('#welcome').style.display='none';
+  birthdayIntro.hidden=true;cancelAnimationFrame(birthdayFrame);
+  sceneTransition.classList.add('active');
+  beginAutumnDestination();
+}
+openAutumnOrbOnLaunch();
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight)});
