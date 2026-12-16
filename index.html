@@ -1,10 +1,25 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#111719" />
     <title>koi baat nhi</title>
+    <style>
+      .quiet-screen {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        display: grid;
+        place-items: center;
+        padding: 2rem;
+        background: #000;
+        color: #f4f1f1;
+        text-align: center;
+        font: 400 clamp(1.35rem, 4vw, 2.5rem)/1.5 Georgia, 'Times New Roman', serif;
+      }
+      .quiet-screen p { margin: 0; }
+    </style>
   </head>
   <body>
     <div id="app">
@@ -155,6 +170,7 @@
       <div class="footline"><span>EST. MMXXV</span><span>TAKE A BREATH · LOOK AROUND</span><span>01 — 07</span></div>
       <div id="error" class="error" hidden></div>
     </div>
+    <div class="quiet-screen" role="status" aria-live="polite"><p>I don’t think it all matters to you now.</p></div>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
