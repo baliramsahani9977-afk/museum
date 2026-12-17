@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import * as pdfjsLib from 'pdfjs-dist/legacy/build/pdf.mjs';
 import { controlledStepXZ, rotateYawToward, stepTowardXZ, shortestYawDelta, yawForDirection } from './movement.js';
 import { buildWinterBallroom, createWinterOrb, moveCharactersBetweenScenes } from './winter.js';
 import { buildWishingUniverse, createWishOrb } from './wishing.js';
@@ -13,6 +14,42 @@ import './style.css';
 
 const app=document.querySelector('#app');
 const errorBox=document.querySelector('#error');
+const paperGate=document.querySelector('#paperGate'),paperScroll=document.querySelector('#paperScroll'),paperPages=document.querySelector('#paperPages'),paperPencil=document.querySelector('#paperPencil');
+const passwordGate=document.querySelector('#passwordGate'),passwordForm=document.querySelector('#passwordForm'),passwordInput=document.querySelector('#passwordInput'),passwordError=document.querySelector('#passwordError');
+async function renderSamplePaper(){
+  try{
+    const response=await fetch('/Physics-SQP.pdf');
+    if(!response.ok)throw new Error(`Physics sample paper request failed (${response.status})`);
+    const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await response.arrayBuffer()),disableWorker:true}).promise;
+    paperPages.replaceChildren();
+    for(let pageNumber=1;pageNumber<=pdf.numPages;pageNumber++){
+      const page=await pdf.getPage(pageNumber),baseViewport=page.getViewport({scale:1}),maxWidth=Math.min(900,paperScroll.clientWidth-36),scale=maxWidth/baseViewport.width,viewport=page.getViewport({scale});
+      const canvas=document.createElement('canvas');canvas.className='paper-page';canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);canvas.setAttribute('aria-label',`Physics sample paper page ${pageNumber} of ${pdf.numPages}`);paperPages.append(canvas);
+      await page.render({canvasContext:canvas.getContext('2d',{alpha:false}),viewport}).promise;
+    }
+    paperPages.append(paperPencil);
+  }catch(error){
+    console.error('PDF.js could not render the sample paper, using the browser PDF viewer instead.',error);
+    paperPages.replaceChildren();
+    const fallback=document.createElement('iframe');fallback.className='paper-fallback';fallback.src='/Physics-SQP.pdf#view=FitH';fallback.title='Physics sample paper';paperPages.append(fallback);
+    paperPages.append(paperPencil);
+    paperPencil.hidden=false;
+  }
+}
+renderSamplePaper();
+paperScroll.addEventListener('scroll',()=>{
+  const atBottom=paperScroll.scrollTop+paperScroll.clientHeight>=paperScroll.scrollHeight-24;
+  if(atBottom)paperPencil.hidden=false;
+});
+paperPencil.addEventListener('click',()=>{paperPencil.hidden=true;passwordGate.hidden=false;passwordInput.focus()});
+passwordForm.addEventListener('submit',event=>{
+  event.preventDefault();
+  if(passwordInput.value==='11e22e33e0'){
+    passwordGate.hidden=true;paperGate.hidden=true;app.setAttribute('aria-hidden','false');passwordInput.value='';birthdayIntro.hidden=true;cancelAnimationFrame(birthdayFrame);beginMuseum();
+  }else{
+    passwordError.hidden=false;passwordInput.select();
+  }
+});
 const scene=new THREE.Scene();
 const museumScene=scene;
 let activeScene=museumScene;
@@ -1107,12 +1144,5 @@ function animate(now){
   }else{winterHovered=false;wishHovered=false;autumnHovered=false;celestiaHovered=false;obsessionHovered=false;winterOrbNear=false;wishOrbNear=false;autumnOrbNear=false;celestiaOrbNear=false;obsessionOrbNear=false;winterPrompt.hidden=true;wishPrompt.hidden=true;autumnPrompt.hidden=true;celestiaOrbPrompt.hidden=true;obsessionOrbPrompt.hidden=true}
   renderer.render(activeScene,camera)
 }requestAnimationFrame(animate);
-function openAutumnOrbOnLaunch(){
-  started=true;flow='independent';dialogueOpen=false;document.body.classList.add('started');
-  document.querySelector('#welcome').hidden=true;document.querySelector('#welcome').style.display='none';
-  birthdayIntro.hidden=true;cancelAnimationFrame(birthdayFrame);
-  sceneTransition.classList.add('active');
-  beginAutumnDestination();
-}
-openAutumnOrbOnLaunch();
+
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight)});

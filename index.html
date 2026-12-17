@@ -4,25 +4,61 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#111719" />
-    <title>koi baat nhi</title>
+    <title>physics sample paper</title>
     <style>
-      .quiet-screen {
+      .password-gate {
         position: fixed;
         inset: 0;
-        z-index: 99999;
+        z-index: 2147483647;
         display: grid;
         place-items: center;
-        padding: 2rem;
-        background: #000;
-        color: #f4f1f1;
+        padding: 24px;
+        background: rgba(9,15,15,.24);
+        backdrop-filter: blur(1px);
+        color: #f4efdf;
         text-align: center;
-        font: 400 clamp(1.35rem, 4vw, 2.5rem)/1.5 Georgia, 'Times New Roman', serif;
       }
-      .quiet-screen p { margin: 0; }
+      .password-gate[hidden] { display: none; }
+      .password-gate-card { width: min(430px, 92vw); padding: 0; }
+      .password-gate form { display: grid; gap: 10px; }
+      .password-gate input, .password-gate button { width: 100%; padding: 15px 16px; border-radius: 6px; font: 600 10px 'DM Sans', sans-serif; letter-spacing: .14em; }
+      .password-gate input { border: 1px solid rgba(223,201,150,.55); outline: none; background: rgba(255,255,255,.08); color: #fff8e8; text-align: center; letter-spacing: .22em; }
+      .password-gate button { display: none; }
+      .password-gate button { border: 1px solid #dfc996; background: linear-gradient(120deg,#e5d4a9,#c8b17c); color: #19201d; cursor: pointer; }
+      .password-gate-error { margin: 4px 0 0 !important; color: #f2b5a9 !important; font: 12px/1.4 'DM Sans', sans-serif !important; }
+      .paper-gate { position: fixed; inset: 0; z-index: 2147483646; display: flex; flex-direction: column; background: #e9e3d7; color: #2a2926; }
+      .paper-gate[hidden] { display: none; }
+      .paper-gate-bar { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; background: #2c302d; color: #f6efdf; font: 600 11px 'DM Sans', sans-serif; letter-spacing: .14em; }
+      .paper-gate-bar span:last-child { color: rgba(246,239,223,.64); font-size: 9px; letter-spacing: .08em; }
+      .paper-scroll { position: relative; flex: 1 1 auto; overflow: auto; padding: 18px max(18px, calc((100vw - 960px) / 2)) 42vh; text-align: center; touch-action: pan-y; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+      .paper-scroll::-webkit-scrollbar { display: none; }
+      .paper-pages { position: relative; display: grid; gap: 22px; width: min(900px, 100%); margin: 0 auto; }
+      .paper-page { display: block; width: 100%; height: auto; background: #fff; box-shadow: 0 8px 30px rgba(35,30,20,.2); }
+      .paper-fallback { display: block; width: 100%; height: 130vh; min-height: 760px; border: 0; background: #fff; box-shadow: 0 8px 30px rgba(35,30,20,.2); }
+      .paper-loading { margin: 18vh auto; color: #5e594e; font: 15px/1.5 Georgia, serif; }
+      .paper-pencil { position: absolute; right: 22px; bottom: 22px; z-index: 2; width: 58px; height: 58px; border: 1px solid #dfc996; border-radius: 50%; background: #d5bc83; color: #25251f; font-size: 25px; cursor: pointer; box-shadow: 0 8px 22px rgba(35,30,20,.28); }
+      .paper-pencil[hidden] { display: none; }
+      @media(max-width:600px){.paper-gate-bar{padding:12px 14px;font-size:9px}.paper-gate-bar span:last-child{font-size:7px}.paper-scroll{padding:12px 9px 38vh}.paper-frame{height:135vh;min-height:680px}.paper-pencil{right:16px;bottom:16px}}
+      @media(max-width:1024px){.password-gate{padding:18px}.password-gate-card{width:min(430px,90vw)}.password-gate input{font-size:16px}.paper-gate-bar{padding:13px 16px}.paper-pages{width:100%}.paper-page{width:100%;height:auto}.paper-pencil{width:54px;height:54px}}
     </style>
   </head>
   <body>
-    <div id="app">
+    <section class="paper-gate" id="paperGate" aria-label="Physics sample paper">
+      <div class="paper-gate-bar"><span>PHYSICS SAMPLE PAPER</span><span>10 PAGES · SCROLL TO THE BOTTOM</span></div>
+      <div class="paper-scroll" id="paperScroll">
+        <div class="paper-pages" id="paperPages"><p class="paper-loading">Loading the sample paper…</p><button class="paper-pencil" id="paperPencil" type="button" hidden aria-label="Continue to password">✎</button></div>
+      </div>
+    </section>
+    <section class="password-gate" id="passwordGate" hidden aria-label="Password required">
+      <div class="password-gate-card">
+        <form id="passwordForm" autocomplete="off">
+          <input id="passwordInput" type="password" inputmode="numeric" enterkeyhint="done" autocomplete="off" required aria-label="Password" />
+          <button type="submit">ENTER <span>↗</span></button>
+          <p class="password-gate-error" id="passwordError" role="alert" hidden>That password is not correct. Please try again.</p>
+        </form>
+      </div>
+    </section>
+    <div id="app" aria-hidden="true">
       <section class="orientation-guide" id="orientationGuide" aria-live="polite"><div class="orientation-phone">▯<span>↻</span></div><h2>Turn your phone sideways</h2><p>This birthday world is made for landscape. Rotate your phone or tablet to begin exploring.</p></section>
       <div class="vignette"></div>
       <div class="topline"><span class="mark">♡</span><span>A WORLD <i>MADE JUST FOR YOU</i></span><span class="location">ECHHA’S BIRTHDAY</span></div>
@@ -139,7 +175,7 @@
         <div class="choices" id="choices"><button id="yes">YES, LET'S GO <span>↗</span></button><button id="no">I'LL EXPLORE ALONE</button></div>
         <div class="conversation-hint" id="conversationHint">Choose how you would like to explore</div>
       </section>
-      <section class="birthday-intro" id="birthdayIntro" hidden aria-live="polite">
+      <section class="birthday-intro" id="birthdayIntro" aria-live="polite">
         <canvas id="birthdayFireworks" aria-hidden="true"></canvas>
         <div class="birthday-opening" id="birthdayOpening"><div class="birthday-sparkle">✦ &nbsp; ✨ &nbsp; ✦</div><h1>Happy Birthday,<br/><em>Echha!</em></h1><p>Today, the whole world gets a little brighter because you were born. 🎂💗</p><button id="birthdayReadLetter" type="button">TAP ANYWHERE TO CONTINUE <span>↗</span></button></div>
         <div class="birthday-letter" id="birthdayLetter" hidden>
@@ -170,7 +206,6 @@
       <div class="footline"><span>EST. MMXXV</span><span>TAKE A BREATH · LOOK AROUND</span><span>01 — 07</span></div>
       <div id="error" class="error" hidden></div>
     </div>
-    <div class="quiet-screen" role="status" aria-live="polite"><p>I don’t think it all matters to you now.</p></div>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
